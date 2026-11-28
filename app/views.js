@@ -54,11 +54,14 @@ function txRows(list) {
 }
 
 export function dashboard() {
+  // Greeting follows the household's clock (WIB): morning, afternoon, evening.
+  const hour = Number(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta', hour: 'numeric', hour12: false }));
+  const greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
   const top = [...categories].sort((a, b) => b.spent - a.spent).slice(0, 5);
   const recent = transactions.slice(-6).reverse();
   return `<section class="hero">
     <div><p class="eyebrow">${household.month} · ${household.members}</p>
-    <h1>Good evening, Rivera family</h1>
+    <h1>${greet}, Rivera family</h1>
     <p class="lede">You have <b>${money(left)}</b> left of November's income — a ${savingsRate}% savings rate.
     Spending is ${money(totalBudget - totalSpent)} under the household budget so far.</p></div>
     <div class="hero-cards">
